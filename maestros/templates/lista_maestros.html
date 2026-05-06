@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load static %}
+{% block style %}
+<link rel="stylesheet" href="{% static "css/lista_maestros.css" %}">
+{% endblock style %}
+{% block title %}
+LISTA MAESTROS
+{% endblock title %}
+{% block content %}
+    <div class="content">
+        <div class="modal" id="modalId">
+            <div class="modal-body">
+                <form method="POST" action="{% url "maestros:eliminar" %}">
+                    <p>¿Seguro que deseas eliminar al maestro?</p>
+                    {% csrf_token %}
+                    <input type="hidden" name="id_maestro" id="idMaestro">                        
+                    <button type="submit">Confirmar</button>
+                    <button type="button" id="cancelarBtn">Cancelar</button>
+                </form>
+            </div>
+        </div>
+        <form method="GET">
+            <input type="text" name="query">
+            <button type="submit">buscar</button>
+        </form>
+        <table id="maestrosTable">
+            <tr>
+                <th>Nombre</th>
+                <th>Apellido Paterno</th>
+                <th>Apellido Materno</th>
+                <th>Fecha de nacimiento</th>
+                <th>Materia</th>
+                <th>Matricula</th>
+                <th>Acciones</th>
+            </tr>
+            {% for maestro in maestros %}
+                <tr>
+                    <td>{{maestro.nombre}}</td>
+                    <td>{{maestro.apellido_pat}}</td>
+                    <td>{{maestro.apellido_mat}}</td>
+                    <td>{{maestro.fecha_nacim}}</td>
+                    <td>{{maestro.materia}}</td>
+                    <td>{{maestro.matricula}}</td>
+                    <td>
+                        <form method="GET" action="{% url "maestros:editar" %}">
+                            <input type="hidden" name="id_maestro" value="{{maestro.id}}">
+                            <button type="submit">Editar</button>
+                        </form>
+                        <button type="button" class="eliminarBtn" data-maestro-id="{{maestro.id}}">
+                            Eliminar
+                        </button>
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
+    </div>
+    <script src="{% static "js/lista_maestros.js" %}"></script>
+{% endblock content %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+{% block style %}
+<link rel="stylesheet" href="{% static "css/lista_maestros.css" %}">
+{% endblock style %}
+{% block title %}
+LISTA CLASES
+{% endblock title %}
+{% block content %}
+    <div class="content">
+        <div class="modal" id="modalId">
+            <div class="modal-body">
+                <form method="POST" action="{% url "clases:eliminar" %}">
+                    <p>¿Seguro que deseas eliminar la clase?</p>
+                    {% csrf_token %}
+                    <input type="hidden" name="id_clase" id="idClase">                        
+                    <button type="submit">Confirmar</button>
+                    <button type="button" id="cancelarBtn">Cancelar</button>
+                </form>
+            </div>
+        </div>
+        <table id="clasesTable">
+            <tr>
+                <th>Nombre Alumno</th>
+                <th>Nombre Maestro</th>
+                <th>Acciones</th>
+            </tr>
+            {% for clase in clases %}
+                <tr>
+                    <td>{{clase.alumno}}</td>
+                    <td>{{clase.maestro}}</td>
+                    <td>
+                        <button type="button" class="eliminarBtn" data-clase-id="{{clase.id}}">
+                            Eliminar
+                        </button>
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
+    </div>
+    <script src="{% static "js/lista_clases.js" %}"></script>
+{% endblock content %}

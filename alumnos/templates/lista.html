@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+LISTA ALUMNOS
+{% endblock title %}
+{% block content %}
+    <img src="{% static "images/IMG_0641.JPG" %}" alt="">
+    <form method="GET">
+        <input type="text" name="query">
+        <button type="submit">buscar</button>
+    </form>
+    <table>
+        <tr>
+            <th>Nombre</th>
+            <th>Apellido Paterno</th>
+            <th>Apellido Materno</th>
+            <th>Fecha de nacimiento</th>
+            <th>Generacion</th>
+            <th>Matricula</th>
+            <th>Acciones</th>
+        </tr>
+        {% for alumno in alumnos %}
+            <tr>
+                <td>{{alumno.nombre}}</td>
+                <td>{{alumno.apellido_pat}}</td>
+                <td>{{alumno.apellido_mat}}</td>
+                <td>{{alumno.fecha_nacim}}</td>
+                <td>{{alumno.generacion}}</td>
+                <td>{{alumno.matricula}}</td>
+                <td>
+                    <form method="GET" action="{% url "editar" %}">
+                        <input type="hidden" name="id_alumno" value="{{alumno.id}}">
+                        <button type="submit">Editar</button>
+                    </form>
+                    <form method="POST" action="{% url "eliminar" %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="id_alumno" value="{{alumno.id}}">
+                        <button type="submit">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+    </table>
+{% endblock content %}
